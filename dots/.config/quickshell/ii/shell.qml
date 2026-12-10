@@ -21,6 +21,7 @@ ShellRoot {
 
     // Stuff for every panel family
     ReloadPopup {}
+    ScreenTimeRecorder {}
 
     Component.onCompleted: {
         MaterialThemeLoader.reapplyTheme()

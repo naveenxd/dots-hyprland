@@ -83,6 +83,11 @@ ApplicationWindow {
             component: "modules/settings/MailConfig.qml"
         },
         {
+            name: Translation.tr("Digital Wellbeing"),
+            icon: "timelapse",
+            component: "modules/settings/DigitalWellbeing.qml"
+        },
+        {
             name: Translation.tr("Advanced"),
             icon: "construction",
             component: "modules/settings/AdvancedConfig.qml"
@@ -91,6 +96,11 @@ ApplicationWindow {
             name: Translation.tr("About"),
             icon: "info",
             component: "modules/settings/About.qml"
+        },
+        {
+            name: Translation.tr("Mouse & Trackpad"),
+            icon: "touchpad_mouse",
+            component: "modules/settings/PointerConfig.qml"
         }
     ]
     property int currentPage: 0
@@ -371,6 +381,7 @@ ApplicationWindow {
                         boundsBehavior: Flickable.StopAtBounds
                         flickableDirection: Flickable.VerticalFlick
                         interactive: contentHeight > height
+                        SettingsTouchpadScroll { viewport: navScroll }
                         NavigationRailTabArray {
                             id: navTabs
                             width: navScroll.width

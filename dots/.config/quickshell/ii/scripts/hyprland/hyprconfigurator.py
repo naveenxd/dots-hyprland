@@ -1,5 +1,6 @@
 #!/usr/bin/env -S\_/bin/sh\_-c\_"source\_\$(eval\_echo\_\$ILLOGICAL_IMPULSE_VIRTUAL_ENV)/bin/activate&&exec\_python\_-E\_"\$0"\_"\$@""
 import argparse
+import fcntl
 import re
 import os
 import tempfile
@@ -47,7 +48,7 @@ def edit_hyprland_config(file_path, set_args, reset_args):
         if len(key_parts) > 1:
             # Build pattern to match nested structure
             pattern_parts = [rf'\s*{re.escape(part)}\s*=' for part in key_parts]
-            nested_pattern = '\{'.join(pattern_parts)
+            nested_pattern = r'\{'.join(pattern_parts)
             patterns[k] = re.compile(rf'^\s*hl\.config\(\{{\s*{nested_pattern}')
         else:
             patterns[k] = re.compile(rf'^\s*hl\.config\(\{{\s*{re.escape(main_key)}\s*=')
@@ -99,11 +100,10 @@ def edit_hyprland_config(file_path, set_args, reset_args):
             os.chmod(temp_path, 0o644)
             
         os.replace(temp_path, file_path)
-    except Exception as e:
+    except Exception:
         if temp_path and os.path.exists(temp_path):
             os.remove(temp_path)
-        print(f"Error saving file: {e}")
-        return
+        raise
         
     for key in reset_set:
         print(f"Removed '{key}' from '{file_path}'")
@@ -134,5 +134,7 @@ if __name__ == "__main__":
     if not set_args and not reset_args:
         print("Error: Must specify at least one key to set or reset.")
     else:
-        edit_hyprland_config(file_path, set_args, reset_args)
-        
+        os.makedirs(os.path.dirname(os.path.abspath(file_path)), exist_ok=True)
+        with open(file_path + ".lock", "a") as lock:
+            fcntl.flock(lock, fcntl.LOCK_EX)
+            edit_hyprland_config(file_path, set_args, reset_args)

@@ -88,6 +88,11 @@ Scope {
             component: Qt.resolvedUrl("../../settings/MailConfig.qml")
         },
         {
+            name: Translation.tr("Digital Wellbeing"),
+            icon: "timelapse",
+            component: Qt.resolvedUrl("../../settings/DigitalWellbeing.qml")
+        },
+        {
             name: Translation.tr("Advanced"),
             icon: "construction",
             component: Qt.resolvedUrl("../../settings/AdvancedConfig.qml")
@@ -96,6 +101,11 @@ Scope {
             name: Translation.tr("About"),
             icon: "info",
             component: Qt.resolvedUrl("../../settings/About.qml")
+        },
+        {
+            name: Translation.tr("Mouse & Trackpad"),
+            icon: "touchpad_mouse",
+            component: Qt.resolvedUrl("../../settings/PointerConfig.qml")
         }
     ]
     property int currentPage: 0
@@ -692,6 +702,8 @@ ${Directories.config}/illogical-impulse/config.json`);
                                 boundsBehavior: Flickable.StopAtBounds
                                 flickableDirection: Flickable.VerticalFlick
                                 interactive: contentHeight > height
+
+                                SettingsTouchpadScroll { viewport: navScroll }
 
                                 NavigationRailTabArray {
                                     id: navTabs

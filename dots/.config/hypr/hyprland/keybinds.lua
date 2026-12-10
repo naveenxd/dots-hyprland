@@ -74,7 +74,8 @@ hl.bind("SUPER + SHIFT + S", hl.dsp.global("quickshell:regionScreenshot"), { des
 hl.bind("SUPER + SHIFT + S",
     hl.dsp.exec_cmd(qsIsAlive .. " || pidof slurp || hyprshot --freeze --clipboard-only --mode region --silent"))
 hl.bind("SUPER + SHIFT + A", hl.dsp.global("quickshell:regionSearch"), { description = "Utilities: Google Lens" })
-hl.bind("SUPER + SHIFT + A", hl.dsp.exec_cmd(qsIsAlive .. " || pidof slurp || " .. hyprScripts .. "/snip_to_search.sh"))
+hl.bind("SUPER + SHIFT + A", hl.dsp.exec_cmd(
+    qsIsAlive .. " || pidof slurp || " .. hyprScripts .. "/snip_to_search.sh " .. qsScripts .. "/search-image.sh"))
 --# OCR
 hl.bind("SUPER + SHIFT + X", hl.dsp.global("quickshell:regionOcr"),
     { description = "Utilities: Character recognition >> clipboard" })

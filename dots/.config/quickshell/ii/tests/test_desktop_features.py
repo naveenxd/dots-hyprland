@@ -1,4 +1,5 @@
 """Run with: python3 -m unittest discover -s tests -v (from the ii directory)."""
+import base64
 import importlib.util
 import io
 import json
@@ -26,6 +27,24 @@ startup = load("autostart", "hyprland/autostart.py")
 appearance = load("appearance", "appearance.py")
 online = load("online", "wallpapers/online.py")
 live = load("live", "wallpapers/live.py")
+
+
+class ImageSearchTest(unittest.TestCase):
+    def test_hands_png_to_browser_for_google_lens(self):
+        png = b"\x89PNG\r\n\x1a\nfixture"
+        with tempfile.TemporaryDirectory() as directory:
+            opener = Path(directory) / "xdg-open"
+            opener.write_text('#!/bin/bash\n[[ $1 == http://127.0.0.1:* ]] || exit 1\n'
+                              'exec curl --noproxy "*" -fsSi --max-time 3 "$1"\n')
+            opener.chmod(0o700)
+            base = "https://lens.google.com/uploadbyurl?url="
+            env = dict(os.environ, PATH=f"{directory}:{os.environ['PATH']}")
+            search = subprocess.run(["bash", str(SCRIPTS / "search-image.sh"), base], input=png,
+                                    env=env, capture_output=True, check=True, timeout=5)
+            self.assertIn(b"Cache-Control: no-store", search.stdout)
+            self.assertIn(b'action="https://lens.google.com/v3/upload" method="post"', search.stdout)
+            self.assertIn(b'name="encoded_image"', search.stdout)
+            self.assertIn(base64.b64encode(png), search.stdout)
 
 
 class DisplaysTest(unittest.TestCase):
